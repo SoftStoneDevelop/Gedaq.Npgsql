@@ -2,6 +2,7 @@
 using Gedaq.Npgsql.Enums;
 using NpgsqlTypes;
 using System;
+using System.Diagnostics;
 
 namespace Gedaq.Npgsql.Attributes
 {
@@ -10,6 +11,7 @@ namespace Gedaq.Npgsql.Attributes
     /// </summary>
     /// <seealso href="https://github.com/SoftStoneDevelop/Gedaq.Npgsql/blob/main/Documentation/BinaryImport.md"/>
     /// <seealso href="https://www.npgsql.org/doc/api/Npgsql.NpgsqlBinaryImporter.html"/>
+    [Conditional("INCLUDE_GENERATOR_ATTRIBUTES")]
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct | AttributeTargets.Method, AllowMultiple = true)]
     public sealed class BinaryImportAttribute : Attribute
     {

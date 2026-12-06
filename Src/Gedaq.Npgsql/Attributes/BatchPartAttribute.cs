@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 
 namespace Gedaq.Npgsql.Attributes
 {
@@ -6,6 +7,7 @@ namespace Gedaq.Npgsql.Attributes
     /// An attribute that specifies a request that should be part of a batch request.
     /// </summary>
     /// <seealso href="https://github.com/SoftStoneDevelop/Gedaq.Npgsql/blob/main/Documentation/QueryBatch.md"/>
+    [Conditional("INCLUDE_GENERATOR_ATTRIBUTES")]
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct | AttributeTargets.Method, AllowMultiple = true)]
     public sealed class BatchPartAttribute : Attribute
     {

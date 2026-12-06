@@ -1,6 +1,7 @@
 ﻿using Gedaq.Common.Enums;
 using Gedaq.Npgsql.Enums;
 using System;
+using System.Diagnostics;
 
 namespace Gedaq.Npgsql.Attributes
 {
@@ -9,6 +10,7 @@ namespace Gedaq.Npgsql.Attributes
     /// </summary>
     /// <seealso href="https://github.com/SoftStoneDevelop/Gedaq.Npgsql/blob/main/Documentation/BinaryExport.md"/>
     /// <seealso href="https://www.npgsql.org/doc/api/Npgsql.NpgsqlBinaryExporter.html"/>
+    [Conditional("INCLUDE_GENERATOR_ATTRIBUTES")]
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct | AttributeTargets.Method, AllowMultiple = true)]
     public sealed class BinaryExportAttribute : Attribute
     {
